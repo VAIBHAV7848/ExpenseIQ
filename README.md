@@ -1,66 +1,158 @@
 <div align="center">
-  
-  # 💰 ExpenseIQ — Smart Financial Tracker
-  
-  **A premium, high-performance financial management platform.**
-  
-  [![Live Demo](https://img.shields.io/badge/Live_Demo-Online-success?style=for-the-badge&logo=vercel)](https://expense-iq-gold.vercel.app/)
-  [![GitHub License](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](LICENSE)
-  [![Made with Vanilla JS](https://img.shields.io/badge/Vanilla_JS-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-  [![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
+
+# 💰 ExpenseIQ — Smart Financial Management Platform
+
+### Offline-First Personal Finance Dashboard with Real-Time Analytics & Cloud Sync
+
+[![Award](https://img.shields.io/badge/🏆_College_Best_Project_Award-Web_Technology-FFD700?style=for-the-badge&labelColor=0D1117)](https://github.com/VAIBHAV7848/ExpenseIQ)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Online-success?style=for-the-badge&logo=vercel)](https://expense-iq-gold.vercel.app/)
+[![JavaScript](https://img.shields.io/badge/Vanilla_JS-ES6_Modules-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![PWA Ready](https://img.shields.io/badge/PWA-Installable_%26_Offline-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white)](https://web.dev/progressive-web-apps/)
+[![IndexedDB](https://img.shields.io/badge/IndexedDB-Local--First_Sync-orange?style=for-the-badge&logo=databricks&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API)
+[![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL_%26_RLS-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
+
+**ExpenseIQ** is a high-performance, offline-first personal budgeting and expense management web application. Built natively with **Vanilla JavaScript ES Modules, HTML5, and CSS3 Glassmorphism**, it delivers fluid 60fps animations and instant local interactions without heavy framework bundle overhead.
+
+> 🏆 **Award**: Won the **1st Prize / Best Project Award** in College for the Web Technology (WebTech) course for exceptional UI craftsmanship, offline-first architecture, and secure cloud synchronization.
+
+[Key Features](#-key-features) • [Offline-First Architecture](#-offline-first-architecture) • [AI & Edge Services](#-ai--edge-services) • [Project Structure](#-project-structure) • [Setup & Installation](#-setup--installation)
+
 </div>
 
-<br />
+---
 
-## 🚀 Overview
+## 🌟 Key Features
 
-**ExpenseIQ** is a modern, responsive, and robust expense management application designed to give users absolute control over their financial health. Built natively with **Vanilla JavaScript, HTML5, and CSS3**, it avoids heavy framework bloat while providing a state-of-the-art **Glassmorphism** UI, dynamic animations, and seamless data synchronization via **Supabase**.
-
-Whether you prefer to keep your data strictly on your device (Guest Mode) or securely synced to the cloud across multiple devices via **Google OAuth & PostgreSQL RLS**, ExpenseIQ handles it effortlessly.
+- **⚡ Zero-Latency Local Operations**: All transactions, budget updates, and category changes execute instantly against client-side **IndexedDB**, guaranteeing flawless offline usage.
+- **🔄 Resilient Cloud Synchronization**: Multi-device cloud sync powered by **Supabase PostgreSQL** with automated conflict resolution, exponential retry queues, and network state detection.
+- **📊 Interactive Financial Analytics**: Visual balance trends, spending breakdowns, and month-over-month comparisons powered by **Chart.js**.
+- **🧾 AI Receipt Vision Scanner**: Automated receipt image extraction parsing date, merchant, total amount, and category mapping (`js/receiptScanner.js`, `js/services/scannerService.js`).
+- **💬 AI Financial Advisor**: Integrated conversational assistant providing spending insights and budget recommendations (`js/ai.js`, `js/components/aiChat.js`).
+- **🎯 Budgets, Goals & Debt Management**: 
+  - Dynamic category budgets with real-time percentage indicators and overspend alerts.
+  - Savings goals with target deadlines and automated progress calculations.
+  - Dedicated debt tracker for loans, borrowing, and repayment schedules.
+- **📱 PWA & Offline Support**: Progressive Web App with Web App Manifest (`manifest.json`) and Service Worker (`sw.js`) for full home-screen installation and offline asset caching.
+- **🔔 Notifications & Edge Alerts**:
+  - Twilio SMS alerts for budget threshold breaches via Supabase Edge Functions (`supabase/functions/send-sms/`).
+  - Web Push notifications via VAPID standard (`supabase/functions/send-push/`).
+- **🛡️ Secure Multi-User Auth**: Google OAuth and Email sign-in backed by Supabase with Row Level Security (RLS) guaranteeing tenant isolation.
 
 ---
 
-## ✨ Core Features
+## 🏛️ Offline-First Architecture
 
-### 🔐 Security & Sync (Supabase integration)
-- **Google OAuth Login:** Secure 1-click Google authentication via Supabase Auth.
-- **Row Level Security (RLS):** Airtight Postgres security ensuring full mathematical isolation of your personal data.
-- **Offline-First Guest Mode:** Don't want to log in? Use the app 100% offline via native `localStorage` logic with zero remote calls.
-
-### 📊 Powerful Analytics
-- **Dynamic Dashboard:** Real-time summary cards mapping Income, Expenses, and Net Balance.
-- **Visual Analytics:** Fully interactive dependency-free `Chart.js` components visualizing spending distribution and time-series trends.
-
-### 💸 Core Operations
-- **Transactions Management:** Add, edit, delete, and infinitely scroll through transactions with robust fuzzy-searching.
-- **Budgeting Engine:** Assign category limits and receive real-time, toast-based alert warnings when you are nearing or exceeding your limits.
-- **Dynamic Categories:** Fully customizable spending categories powered by dynamic `lucide` iconography.
-
-### 🎨 Premium UI/UX & Output
-- **State-of-the-Art Aesthetic:** Smooth, performance-focused Glassmorphism design utilizing `CSS var()` theming for **Dark/Light Mode** toggling.
-- **PDF Export Generator:** Using `html2pdf.js`, automatically rip your data into a stunning, executive-ready PDF report.
-
----
-
-## 🛠️ Architecture & Tech Stack
-
-While many modern apps rely on React or Vue, this project was purpose-built to prove the extreme capabilities of an optimized **Vanilla Web Stack**.
-
-| Domain | Technology |
-|---|---|
-| **Frontend Setup** | HTML5, CSS3 Variables, Vanilla JS (ES6+) |
-| **Backend & DB** | Supabase, PostgreSQL |
-| **Authentication** | Supabase Auth (Google OAuth 2.0) |
-| **Charting** | Chart.js (CDN) |
-| **PDF Generation** | html2pdf.js |
-| **Icons** | Lucide Icons |
-| **Deployment** | Vercel |
+```
+                  +--------------------------------+
+                  |     ExpenseIQ Web App (UI)     |
+                  +---------------+----------------+
+                                  |
+                   read / write   | (zero latency)
+                                  v
+                  +--------------------------------+
+                  |  IndexedDB Local Store         |
+                  |  (offlineStore.js)             |
+                  +---------------+----------------+
+                                  |
+              Network Status      | (networkDetector.js)
+              +-------------------+-------------------+
+              |                                       |
+       [Online: Connected]                   [Offline: Disconnected]
+              |                                       |
+              v                                       v
+    +--------------------+                  +--------------------+
+    | Sync Engine        |                  | Retry Queue        |
+    | (syncEngine.js)    |                  | (retryQueue.js)    |
+    +---------+----------+                  +--------------------+
+              |
+              | 2-Way Sync & Conflict Resolution (conflictResolver.js)
+              v
+    +--------------------+
+    | Supabase Postgres  |
+    | (PostgreSQL + RLS) |
+    +--------------------+
+```
 
 ---
 
-## ⚙️ Local Development & Setup
+## 🤖 AI & Edge Services
 
-To run or contribute to ExpenseIQ locally, follow these steps:
+1. **Receipt Vision Scanner (`js/services/`)**:
+   - `scannerService.js`: Processes receipt camera uploads or files.
+   - `extractionValidator.js`: Validates extracted currency values, ISO dates, and merchant strings.
+   - `categoryMapper.js`: Maps detected merchant keywords to predefined user categories.
+2. **AI Financial Advisor (`js/components/aiChat.js`)**:
+   - Analyzes real-time user spending distributions and generates actionable saving suggestions via the AI proxy (`api/ai-proxy.js`).
+3. **Supabase Edge Functions (`supabase/functions/`)**:
+   - `send-sms`: Dispatches real-time SMS notifications via Twilio when monthly category budget thresholds are crossed.
+   - `send-push`: Dispatches background Web Push notifications for periodic budget check-ins.
+
+---
+
+## 📁 Project Structure
+
+```
+├── api/                     # Serverless proxy endpoints (ai-proxy.js, send-sms.js)
+├── css/                     # Glassmorphic component styles
+│   ├── animations.css       # Keyframes & transitions
+│   ├── dashboard.css        # Metric cards & summary layout
+│   ├── layout.css           # Shell, header, and sidebar styling
+│   └── sync.css             # Sync indicator & offline banner styles
+├── js/
+│   ├── app.js               # Application bootstrap & event orchestration
+│   ├── auth.js              # Supabase authentication handling
+│   ├── router.js            # Client-side hash router
+│   ├── store.js             # Global state controller
+│   ├── components/          # Reusable UI components (charts.js, aiChat.js, etc.)
+│   ├── pages/               # Page controllers (dashboard, budgets, transactions, debts)
+│   ├── services/            # Receipt OCR and validation services
+│   └── sync/                # Offline sync engine
+│       ├── offlineStore.js  # IndexedDB CRUD operations
+│       ├── syncEngine.js    # Remote Supabase synchronization coordinator
+│       ├── conflictResolver.js # Last-write-wins & merging rules
+│       └── retryQueue.js    # Queued writes during disconnection
+├── supabase/
+│   ├── functions/           # Edge Functions (send-sms, send-push)
+│   └── migrations/          # PostgreSQL schema & RLS policies
+├── build.js                 # Image optimization build script
+├── manifest.json            # PWA manifest
+├── sw.js                    # Service Worker caching engine
+└── supabase_schema.sql      # Database initialization DDL
+```
+
+---
+
+## ⚙️ Environment Variables
+
+Create a `.env` file in the project root based on [`.env.example`](.env.example):
+
+```env
+# ============================================================
+# Supabase Configuration
+# ============================================================
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_ANON_KEY=your_publishable_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
+
+# ============================================================
+# Twilio Configuration (Edge Functions)
+# ============================================================
+TWILIO_ACCOUNT_SID=your_twilio_account_sid
+TWILIO_AUTH_TOKEN=your_twilio_auth_token
+TWILIO_PHONE_NUMBER=+1234567890
+
+# ============================================================
+# AI & Push Notifications
+# ============================================================
+GROQ_API_KEY=your_groq_api_key
+VAPID_PUBLIC_KEY=your_vapid_public_key
+VAPID_PRIVATE_KEY=your_vapid_private_key
+```
+
+---
+
+## 🚦 Setup & Installation
 
 ### 1. Clone the Repository
 ```bash
@@ -68,25 +160,30 @@ git clone https://github.com/VAIBHAV7848/ExpenseIQ.git
 cd ExpenseIQ
 ```
 
-### 2. Run Locally (No Build Step Required)
-Because the app is natively written, you can simply run it with any static server.
-Using `npx` and `serve`:
+### 2. Configure Database
+1. Create a project at [supabase.com](https://supabase.com).
+2. Run the SQL script [`supabase_schema.sql`](supabase_schema.sql) in your Supabase SQL Editor to initialize tables and Row Level Security policies.
+3. Copy `.env.example` to `.env` and fill in your Supabase keys.
+
+### 3. Run Locally
+Because ExpenseIQ uses standard ES6 modules, it can be served using any static HTTP server:
 ```bash
+# Using Python
+python3 -m http.server 8080
+
+# Or using npx serve
 npx serve .
 ```
-Or simply use **VSCode Live Server** to serve `index.html`. 
+Navigate to `http://localhost:8080` in your web browser.
 
-### 3. Setup Supabase (Optional for Cloud Sync)
-If you want to configure your own backend instead of Guest Mode:
-1. Create a [Supabase](https://supabase.com/) project.
-2. Run the SQL schema from `supabase_schema.sql` in your Supabase SQL Editor.
-3. Update `js/supabaseConfig.js` with your Project URL and Anon Key.
-4. Ensure Google Cloud Console OAuth is configured with your Supabase callback URL.
+### 4. Build Assets (Optional)
+```bash
+npm install
+npm run build
+```
 
 ---
 
-## 🤝 Project Origin
+## 📄 License
 
-Developed primarily by **Group 7 (Web Technology Lab, 2nd Year CSE)**. 
-Designed as a capstone demonstration of utilizing advanced standard web APIs, responsive layout engineering, and distributed backend-as-a-service (BaaS) logic safely.
-
+Distributed under the MIT License. See [LICENSE](LICENSE) for more information.
